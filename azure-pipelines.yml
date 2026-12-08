@@ -1,0 +1,25 @@
+trigger:
+- main
+pool: testpool1
+stages:
+- stage:
+  jobs:
+  - job: npm_build_push_to_azure_artifact
+    steps:
+    - task: UseNode@1
+      inputs:
+        versionSource: 'spec'
+        version: '20.x'
+    - task: npmAuthenticate@0
+      inputs:
+        workingFile: '.npmrc'
+    - task: Npm@1
+      inputs:
+        command: 'ci'
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        customCommand: 'run build'
+    
+
+    
