@@ -1,25 +1,29 @@
 trigger: none
 
-pool: testpool1
-stages:
-- stage:
-  jobs:
-  - job: npm_build_push_to_azure_artifact
-    steps:
-    - task: UseNode@1
-      inputs:
-        versionSource: 'spec'
-        version: '20.x'
-    - task: npmAuthenticate@0
-      inputs:
-        workingFile: '.npmrc'
-    - task: Npm@1
-      inputs:
-        command: 'install'
-    - task: Npm@1
-      inputs:
-        command: 'custom'
-        customCommand: 'run build'
-    
+pool:
+  name: testpool1
 
-    
+steps:
+- checkout: self
+
+- task: UseNode@1
+  inputs:
+    versionSource: 'spec'
+    version: '20.x'
+
+- task: npmAuthenticate@0
+  displayName: 'Authenticate Company-NPM'
+  inputs:
+    workingFile: '.npmrc'
+
+- task: Npm@1
+  displayName: 'Install Dependencies'
+  inputs:
+    command: 'install'
+    customRegistry: 'useNpmrc'
+
+- task: Npm@1
+  displayName: 'Build React Application'
+  inputs:
+    command: 'custom'
+    customCommand: 'run build'
