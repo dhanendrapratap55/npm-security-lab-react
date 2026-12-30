@@ -1,3 +1,7 @@
+
+[![Build Status](https://dev.azure.com/gravitas-it-solution/npm-security-lab/_apis/build/status%2Fdhanendrapratap55.npm-security-lab-react%20(33)?branchName=main)](https://dev.azure.com/gravitas-it-solution/npm-security-lab/_build/latest?definitionId=33&branchName=main)
+
+
 # Azure Artifacts npm Lab – React application
 
 This is a small React + Vite application for the manual Azure Artifacts npm-feed lab.
